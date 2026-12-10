@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>墨间 · 漫画阅读器</title><link rel="stylesheet" href="reader.css"></head>
+<body>
+<main id="shell">
+  <header class="mast"><div class="brand"><span class="stamp" aria-hidden="true"><i></i><i></i></span>墨间</div>
+    <div class="mastActions"><button id="shelfButton" class="plain" hidden>我的收藏</button><button id="helpButton" class="help" aria-expanded="false">使用说明</button></div></header>
+  <aside id="help" hidden>输入数字或带 JM 前缀的作品编号。点章节名，上下滑动即可阅读整章；也可先缓存本章再离线阅读。在作品页点「收藏」，下次可从首页直接打开。</aside>
+  <section id="home">
+    <figure><img src="bookshop.webp" alt="夕阳下的街角书店与铁路道口"></figure>
+    <form id="search">
+      <h1>查找作品<span class="dot">。</span></h1>
+      <label for="workId">作品编号</label>
+      <div class="field"><span aria-hidden="true">JM</span><input id="workId" name="workId" type="text" inputmode="numeric" placeholder="输入数字 ID" autocomplete="off" maxlength="20" enterkeyhint="search"></div>
+      <button id="searchButton" class="primary" type="submit"><span>查找作品</span><b aria-hidden="true">→</b></button>
+      <p id="searchStatus" role="status"></p>
+      <button id="cancelSearch" hidden class="plain" type="button">取消查找</button>
+    </form>
+    <section id="shelf" hidden><div class="chapHead"><h2>我的收藏</h2><span id="shelfCount"></span></div><div id="shelfList"></div></section>
+    <footer><span class="cache-icon" aria-hidden="true">◷</span><div><strong>临时阅读</strong><p>关闭作品后清除内页，收藏的封面和书名会保留。</p></div></footer>
+  </section>
+  <section id="album" hidden>
+    <div class="topline"><span id="albumId" class="mono"></span><button class="plain close">关闭作品</button></div>
+    <div class="bookDetail">
+      <div class="jacket"><img id="cover" alt="作品封面" hidden><span id="coverStatus">正在加载封面…</span><button id="retryCover" class="plain" hidden>重试封面</button></div>
+      <div class="bookInfo"><h1 id="title"></h1><p id="author"></p>
+        <button id="favorite" aria-pressed="false" disabled>☆ 收藏</button></div>
+    </div>
+    <div class="chapHead"><h2>章节目录</h2><span id="chapterTotal"></span></div>
+    <div id="chapters"></div><p id="albumStatus" role="status"></p><button id="retryAlbum" class="plain" hidden>重试章节目录</button>
+  </section>
+</main>
+<section id="reader" hidden>
+  <header class="readHead"><button id="contents">‹ 目录</button><div id="chapterTitle"></div><button class="close">关闭</button></header>
+  <div id="viewport"><div id="pageNotice" role="status"></div><button id="retryPage" hidden>重新加载</button><div id="page"></div><button id="nextChapter" hidden>阅读下一章 →</button></div>
+  <nav class="pager" aria-label="定位内页"><button id="prev">↑ 上一页</button><span id="counter"></span><button id="next">下一页 ↓</button></nav>
+</section>
+<script src="strip.js"></script><script src="reader.js"></script></body></html>

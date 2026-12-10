@@ -2,6 +2,8 @@
 
 本项目封装了一套可用于爬取JM的Python API.
 
+仓库中的安卓阅读器「墨间」支持按编号查看作品封面与章节、上下滑动连读、缓存章节及本地收藏。[安卓使用与构建说明](./android/README.md)
+
 你可以通过简单的几行Python代码，实现下载JM上的本子到本地，并且是处理好的图片。
 
 [【指路】教程：使用GitHub Actions下载禁漫本子](./assets/docs/sources/tutorial/1_github_actions.md)
